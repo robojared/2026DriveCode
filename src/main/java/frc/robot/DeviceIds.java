@@ -14,6 +14,11 @@ public final class DeviceIds {
         public static final int MotorId = 4;
     }
 
+    public static final class Intake {
+        public static final int LeadMotorId = 1;
+        public static final int FollowerMotorId = 2;
+    }
+
     public static final class Shooter {
         public static final int LeadMotorId = 19;
         public static final int FollowerMotorId = 18;

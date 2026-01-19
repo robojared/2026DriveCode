@@ -19,12 +19,15 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
+import frc.robot.commands.Intake.RunIntake;
+import frc.robot.commands.Intake.StopIntake;
 import frc.robot.commands.Shooter.RunFeeder;
 import frc.robot.commands.Shooter.StopFeeder;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
 import frc.robot.subsystems.Shooter;
 import frc.robot.subsystems.Feeder;
+import frc.robot.subsystems.Intake;
 
 public class RobotContainer {
     private double MaxSpeed = 1.0 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top speed
@@ -48,6 +51,8 @@ public class RobotContainer {
 
     // driver buttons
     private final JoystickButton shootButton = new JoystickButton(driver, XboxController.Button.kRightBumper.value);
+    private final JoystickButton intakeButton = new JoystickButton(driver, XboxController.Button.kLeftBumper.value);
+
 
     // operator buttons
     private final JoystickButton ShooterSpeedAdjustUpButton = new JoystickButton(operator, XboxController.Button.kStart.value);
@@ -57,9 +62,14 @@ public class RobotContainer {
     //subsystems
     public static Shooter shooter = new Shooter();
     public static Feeder feeder = new Feeder();
+    public static Intake intake = new Intake();
 
     public RobotContainer() {
         configureBindings();
+
+        // Sets Default Commands for intake and feeder motors
+        intake.setDefaultCommand(new StopIntake());
+        feeder.setDefaultCommand(new StopFeeder());
     }
 
     private void configureBindings() {
@@ -84,6 +94,9 @@ public class RobotContainer {
         // driver button configurations
         shootButton.whileTrue(new RunFeeder());  
         shootButton.whileFalse(new StopFeeder());
+        intakeButton.whileTrue(new RunIntake());
+        intakeButton.whileFalse(new StopIntake());
+
 
         DriverController.a().whileTrue(drivetrain.applyRequest(() -> brake));
         DriverController.b().whileTrue(drivetrain.applyRequest(() ->
